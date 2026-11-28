@@ -58,6 +58,7 @@ const emptyCountdown: CountdownParts = { days: 0, hours: 0, minutes: 0, seconds:
 
 function WeddingInvitation() {
   const [timeLeft, setTimeLeft] = useState(emptyCountdown);
+  const [countdownReady, setCountdownReady] = useState(false);
   const [galleryIndex, setGalleryIndex] = useState<number | null>(null);
   const [selectedEvents, setSelectedEvents] = useState<WeddingEventId[]>([]);
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
@@ -76,6 +77,7 @@ function WeddingInvitation() {
         minutes: Math.floor((totalSeconds % 3600) / 60),
         seconds: totalSeconds % 60,
       });
+      setCountdownReady(true);
     };
 
     updateCountdown();
@@ -170,7 +172,7 @@ function WeddingInvitation() {
     const fileUrl = URL.createObjectURL(calendarFile);
     const downloadLink = document.createElement("a");
     downloadLink.href = fileUrl;
-    downloadLink.download = `${event.id}-amen-fathima.ics`;
+    downloadLink.download = `${event.id}-ameen-fathima.ics`;
     downloadLink.click();
     window.setTimeout(() => URL.revokeObjectURL(fileUrl), 1000);
   };
@@ -199,12 +201,17 @@ function WeddingInvitation() {
     }
   };
 
+  const handleWhatsAppShare = () => {
+    const inviteText = `${wedding.tagline} Join ${wedding.coupleNames} on ${wedding.dateLabel}: ${window.location.href}`;
+    window.open(`https://wa.me/?text=${encodeURIComponent(inviteText)}`, "_blank", "noopener,noreferrer");
+  };
+
   const toggleEvent = (eventId: WeddingEventId, checked: boolean | "indeterminate") => {
     setSelectedEvents((current) => {
       if (checked === true) return current.includes(eventId) ? current : [...current, eventId];
       return current.filter((selectedId) => selectedId !== eventId);
     });
-    if (formErrors.events) setFormErrors((current) => ({ ...current, events: "" }));
+    if (formErrors["events"]) setFormErrors((current) => ({ ...current, events: "" }));
   };
 
   const activeGalleryItem = galleryIndex === null ? null : galleryItems[galleryIndex];
@@ -239,7 +246,7 @@ function WeddingInvitation() {
             <p className="hero-tagline">{wedding.tagline}</p>
             <p className="hero-date"><CalendarDays aria-hidden="true" /> {wedding.dateLabel}</p>
             <div className="hero-countdown" aria-label="Countdown to the wedding day">
-              <Countdown values={timeLeft} variant="hero" />
+              <Countdown values={timeLeft} variant="hero" ready={countdownReady} />
             </div>
             <Button asChild variant="secondary" className="hero-button">
               <a href="#story">Explore invitation <ArrowDown aria-hidden="true" /></a>
@@ -336,7 +343,7 @@ function WeddingInvitation() {
             <p>{wedding.dateLabel}<br />Kozhikode, Kerala</p>
           </Reveal>
           <Reveal className="countdown-display">
-            <Countdown values={timeLeft} variant="large" />
+            <Countdown values={timeLeft} variant="large" ready={countdownReady} />
           </Reveal>
         </div>
       </section>
@@ -401,23 +408,23 @@ function WeddingInvitation() {
                 <div className="form-grid">
                   <div className="form-field">
                     <Label htmlFor="guestName">Your name</Label>
-                    <Input id="guestName" name="guestName" autoComplete="name" maxLength={100} aria-invalid={Boolean(formErrors.guestName)} aria-describedby={formErrors.guestName ? "guestName-error" : undefined} />
-                    {formErrors.guestName ? <p className="field-error" id="guestName-error">{formErrors.guestName}</p> : null}
+                    <Input id="guestName" name="guestName" autoComplete="name" maxLength={100} aria-invalid={Boolean(formErrors["guestName"])} aria-describedby={formErrors["guestName"] ? "guestName-error" : undefined} />
+                    {formErrors["guestName"] ? <p className="field-error" id="guestName-error">{formErrors["guestName"]}</p> : null}
                   </div>
                   <div className="form-field">
                     <Label htmlFor="email">Email address</Label>
-                    <Input id="email" name="email" type="email" autoComplete="email" maxLength={255} aria-invalid={Boolean(formErrors.email)} aria-describedby={formErrors.email ? "email-error" : undefined} />
-                    {formErrors.email ? <p className="field-error" id="email-error">{formErrors.email}</p> : null}
+                    <Input id="email" name="email" type="email" autoComplete="email" maxLength={255} aria-invalid={Boolean(formErrors["email"])} aria-describedby={formErrors["email"] ? "email-error" : undefined} />
+                    {formErrors["email"] ? <p className="field-error" id="email-error">{formErrors["email"]}</p> : null}
                   </div>
                   <div className="form-field">
                     <Label htmlFor="phone">Phone number</Label>
-                    <Input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={24} aria-invalid={Boolean(formErrors.phone)} aria-describedby={formErrors.phone ? "phone-error" : undefined} />
-                    {formErrors.phone ? <p className="field-error" id="phone-error">{formErrors.phone}</p> : null}
+                    <Input id="phone" name="phone" type="tel" autoComplete="tel" maxLength={24} aria-invalid={Boolean(formErrors["phone"])} aria-describedby={formErrors["phone"] ? "phone-error" : undefined} />
+                    {formErrors["phone"] ? <p className="field-error" id="phone-error">{formErrors["phone"]}</p> : null}
                   </div>
                   <div className="form-field">
                     <Label htmlFor="attendees">Number of guests</Label>
-                    <Input id="attendees" name="attendees" type="number" min={1} step={1} defaultValue={1} aria-invalid={Boolean(formErrors.attendees)} aria-describedby={formErrors.attendees ? "attendees-error" : undefined} />
-                    {formErrors.attendees ? <p className="field-error" id="attendees-error">{formErrors.attendees}</p> : null}
+                    <Input id="attendees" name="attendees" type="number" min={1} step={1} defaultValue={1} aria-invalid={Boolean(formErrors["attendees"])} aria-describedby={formErrors["attendees"] ? "attendees-error" : undefined} />
+                    {formErrors["attendees"] ? <p className="field-error" id="attendees-error">{formErrors["attendees"]}</p> : null}
                   </div>
                 </div>
 
@@ -433,7 +440,7 @@ function WeddingInvitation() {
                       <span>Regretfully declines</span>
                     </label>
                   </div>
-                  {formErrors.attendance ? <p className="field-error">{formErrors.attendance}</p> : null}
+                  {formErrors["attendance"] ? <p className="field-error">{formErrors["attendance"]}</p> : null}
                 </fieldset>
 
                 <fieldset className="form-fieldset">
@@ -445,18 +452,20 @@ function WeddingInvitation() {
                           checked={selectedEvents.includes(event.id)}
                           onCheckedChange={(checked) => toggleEvent(event.id, checked)}
                           aria-label={event.name}
+                          aria-invalid={Boolean(formErrors["events"])}
+                          aria-describedby={formErrors["events"] ? "events-error" : undefined}
                         />
                         <span>{event.name}<small>{event.dateLabel}</small></span>
                       </label>
                     ))}
                   </div>
-                  {formErrors.events ? <p className="field-error" id="events-error">{formErrors.events}</p> : null}
+                  {formErrors["events"] ? <p className="field-error" id="events-error">{formErrors["events"]}</p> : null}
                 </fieldset>
 
                 <div className="form-field">
                   <Label htmlFor="message">A note for the couple <span className="optional-label">Optional</span></Label>
-                  <Textarea id="message" name="message" maxLength={500} rows={3} placeholder="Share a wish, a memory, or a little note…" aria-invalid={Boolean(formErrors.message)} aria-describedby={formErrors.message ? "message-error" : undefined} />
-                  {formErrors.message ? <p className="field-error" id="message-error">{formErrors.message}</p> : null}
+                  <Textarea id="message" name="message" maxLength={500} rows={3} placeholder="Share a wish, a memory, or a little note…" aria-invalid={Boolean(formErrors["message"])} aria-describedby={formErrors["message"] ? "message-error" : undefined} />
+                  {formErrors["message"] ? <p className="field-error" id="message-error">{formErrors["message"]}</p> : null}
                 </div>
 
                 <Button type="submit" variant="default" className="submit-rsvp">Send your reply <ArrowUpRight aria-hidden="true" /></Button>
@@ -523,10 +532,8 @@ function WeddingInvitation() {
               {shareCopied ? <Check aria-hidden="true" /> : <Share2 aria-hidden="true" />}
               {shareCopied ? "Link copied" : "Share invitation"}
             </Button>
-            <Button asChild variant="outline" className="footer-share">
-              <a href={`https://wa.me/?text=${encodeURIComponent(`${wedding.tagline} Join ${wedding.coupleNames} on ${wedding.dateLabel}: ${typeof window === "undefined" ? "" : window.location.href}`)}`} target="_blank" rel="noreferrer">
-                <MessageCircle aria-hidden="true" /> Share on WhatsApp
-              </a>
+            <Button type="button" variant="outline" className="footer-share" onClick={handleWhatsAppShare}>
+              <MessageCircle aria-hidden="true" /> Share on WhatsApp
             </Button>
           </div>
         </div>
@@ -561,7 +568,7 @@ function WeddingInvitation() {
   );
 }
 
-function Countdown({ values, variant }: { values: CountdownParts; variant: "hero" | "large" }) {
+function Countdown({ values, variant, ready }: { values: CountdownParts; variant: "hero" | "large"; ready: boolean }) {
   const units: Array<[keyof CountdownParts, string]> = [
     ["days", "Days"],
     ["hours", "Hours"],
@@ -573,7 +580,7 @@ function Countdown({ values, variant }: { values: CountdownParts; variant: "hero
     <div className={`countdown-grid countdown-grid-${variant}`}>
       {units.map(([unit, label]) => (
         <div className="countdown-unit" key={unit}>
-          <span className="countdown-number" aria-live={unit === "seconds" ? "off" : undefined}>{String(values[unit]).padStart(2, "0")}</span>
+          <span className="countdown-number" aria-live={unit === "seconds" ? "off" : undefined}>{ready ? String(values[unit]).padStart(2, "0") : "—"}</span>
           <span className="countdown-label">{label}</span>
         </div>
       ))}

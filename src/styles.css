@@ -1358,9 +1358,8 @@
   grid-template-rows: minmax(0, 1fr) auto;
   align-items: center;
   gap: 1rem;
-  padding: 1rem;
-  background: var(--background);
-  box-shadow: var(--shadow-soft);
+  padding: 0;
+  background: transparent;
 }
 
 .lightbox-image {
@@ -1377,8 +1376,8 @@
   z-index: 2;
   top: 0.75rem;
   right: 0.75rem;
-  background: var(--background);
-  color: var(--foreground);
+  background: color-mix(in oklab, var(--sage-deep) 84%, transparent);
+  color: var(--hero-foreground);
 }
 
 .lightbox-arrow {
@@ -1386,8 +1385,8 @@
   width: 2.75rem;
   height: 2.75rem;
   place-items: center;
-  background: var(--background);
-  color: var(--foreground);
+  background: color-mix(in oklab, var(--sage-deep) 84%, transparent);
+  color: var(--hero-foreground);
 }
 
 .lightbox-arrow-left {
@@ -1414,14 +1413,14 @@
 .lightbox-caption-row p,
 .lightbox-caption-row span {
   margin: 0;
-  color: var(--foreground);
+  color: var(--hero-foreground);
   font-family: var(--font-display);
   font-size: 1.1rem;
   font-style: italic;
 }
 
 .lightbox-caption-row span {
-  color: var(--muted-foreground);
+  color: var(--hero-muted);
   font-family: var(--font-sans);
   font-size: 0.65rem;
   font-style: normal;
@@ -1492,7 +1491,7 @@
   .site-nav a { font-size: 0.65rem; }
   .header-rsvp { min-height: 2.3rem; padding-inline: 0.85rem; font-size: 0.68rem; }
   .hero-section { min-height: 46rem; min-height: max(46rem, 100svh); }
-  .hero-image { object-position: 64% 50%; }
+  .hero-image { object-position: 88% 50%; }
   .hero-scrim { background: linear-gradient(90deg, oklch(0.12 0.025 145 / 0.83), oklch(0.12 0.025 145 / 0.56) 68%, oklch(0.12 0.025 145 / 0.28)); }
   .hero-content { align-items: flex-end; padding-top: 9rem; padding-bottom: 7rem; }
   .hero-title { max-width: 9ch; margin-top: 1.2rem; font-size: 3.8rem; line-height: 0.94; }
